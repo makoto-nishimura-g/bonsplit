@@ -176,6 +176,7 @@ public final class BonsplitController {
     public func updateTab(
         _ tabId: TabID,
         title: String? = nil,
+        subtitle: String?? = nil,
         icon: String?? = nil,
         iconImageData: Data?? = nil,
         kind: String?? = nil,
@@ -189,6 +190,9 @@ public final class BonsplitController {
 
         if let title = title {
             pane.tabs[tabIndex].title = title
+        }
+        if let subtitle = subtitle {
+            pane.tabs[tabIndex].subtitle = subtitle
         }
         if let icon = icon {
             pane.tabs[tabIndex].icon = icon

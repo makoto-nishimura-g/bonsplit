@@ -17,6 +17,7 @@ extension UTType {
 struct TabItem: Identifiable, Hashable, Codable {
     let id: UUID
     var title: String
+    var subtitle: String?
     var hasCustomTitle: Bool
     var icon: String?
     var iconImageData: Data?
@@ -29,6 +30,7 @@ struct TabItem: Identifiable, Hashable, Codable {
     init(
         id: UUID = UUID(),
         title: String,
+        subtitle: String? = nil,
         hasCustomTitle: Bool = false,
         icon: String? = "doc.text",
         iconImageData: Data? = nil,
@@ -40,6 +42,7 @@ struct TabItem: Identifiable, Hashable, Codable {
     ) {
         self.id = id
         self.title = title
+        self.subtitle = subtitle
         self.hasCustomTitle = hasCustomTitle
         self.icon = icon
         self.iconImageData = iconImageData
@@ -61,6 +64,7 @@ struct TabItem: Identifiable, Hashable, Codable {
     private enum CodingKeys: String, CodingKey {
         case id
         case title
+        case subtitle
         case hasCustomTitle
         case icon
         case iconImageData
@@ -75,6 +79,7 @@ struct TabItem: Identifiable, Hashable, Codable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.id = try c.decode(UUID.self, forKey: .id)
         self.title = try c.decode(String.self, forKey: .title)
+        self.subtitle = try c.decodeIfPresent(String.self, forKey: .subtitle)
         self.hasCustomTitle = try c.decodeIfPresent(Bool.self, forKey: .hasCustomTitle) ?? false
         self.icon = try c.decodeIfPresent(String.self, forKey: .icon)
         self.iconImageData = try c.decodeIfPresent(Data.self, forKey: .iconImageData)
@@ -89,6 +94,7 @@ struct TabItem: Identifiable, Hashable, Codable {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(id, forKey: .id)
         try c.encode(title, forKey: .title)
+        try c.encodeIfPresent(subtitle, forKey: .subtitle)
         try c.encode(hasCustomTitle, forKey: .hasCustomTitle)
         try c.encodeIfPresent(icon, forKey: .icon)
         try c.encodeIfPresent(iconImageData, forKey: .iconImageData)

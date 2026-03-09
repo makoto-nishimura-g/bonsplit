@@ -4,6 +4,7 @@ import Foundation
 public struct Tab: Identifiable, Hashable, Sendable {
     public let id: TabID
     public let title: String
+    public let subtitle: String?
     public let hasCustomTitle: Bool
     public let icon: String?
     /// Optional image data (PNG recommended) for the tab icon. When present, this takes precedence over `icon`.
@@ -21,6 +22,7 @@ public struct Tab: Identifiable, Hashable, Sendable {
     public init(
         id: TabID = TabID(),
         title: String,
+        subtitle: String? = nil,
         hasCustomTitle: Bool = false,
         icon: String? = nil,
         iconImageData: Data? = nil,
@@ -32,6 +34,7 @@ public struct Tab: Identifiable, Hashable, Sendable {
     ) {
         self.id = id
         self.title = title
+        self.subtitle = subtitle
         self.hasCustomTitle = hasCustomTitle
         self.icon = icon
         self.iconImageData = iconImageData
@@ -45,6 +48,7 @@ public struct Tab: Identifiable, Hashable, Sendable {
     internal init(from tabItem: TabItem) {
         self.id = TabID(id: tabItem.id)
         self.title = tabItem.title
+        self.subtitle = tabItem.subtitle
         self.hasCustomTitle = tabItem.hasCustomTitle
         self.icon = tabItem.icon
         self.iconImageData = tabItem.iconImageData

@@ -128,6 +128,18 @@ struct TabItemView: View {
                     )
                     .saturation(saturation)
 
+                if let subtitle = tab.subtitle, !subtitle.isEmpty {
+                    Text(subtitle)
+                        .font(.system(size: TabBarMetrics.titleFontSize))
+                        .lineLimit(1)
+                        .foregroundStyle(
+                            isSelected
+                                ? TabBarColors.activeText(for: appearance).opacity(0.5)
+                                : TabBarColors.inactiveText(for: appearance).opacity(0.5)
+                        )
+                        .saturation(saturation)
+                }
+
                 if showsZoomIndicator {
                     Button {
                         onZoomToggle()
