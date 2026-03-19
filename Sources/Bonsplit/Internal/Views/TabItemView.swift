@@ -132,6 +132,7 @@ struct TabItemView: View {
                     Text(subtitle)
                         .font(.system(size: TabBarMetrics.titleFontSize))
                         .lineLimit(1)
+                        .truncationMode(.head)
                         .foregroundStyle(
                             isSelected
                                 ? TabBarColors.activeText(for: appearance).opacity(0.5)
